@@ -428,6 +428,9 @@ export function ChatMessages({
 
   const isResponseInProgress = status === "streaming" || status === "submitted";
 
+  // When there's an error, allow editing even if response was in progress
+  const shouldDisableEdit = isResponseInProgress && !error;
+
   return (
     <Conversation
       className="h-full"
@@ -549,7 +552,7 @@ export function ChatMessages({
                                     showActions={
                                       showActions && isLastParsedTextPart
                                     }
-                                    editDisabled={isResponseInProgress}
+                                    editDisabled={shouldDisableEdit}
                                     onStartEdit={handleStartEdit}
                                     onCancelEdit={handleCancelEdit}
                                     onSave={handleSaveAssistantMessage}
@@ -569,7 +572,7 @@ export function ChatMessages({
                               text={part.text}
                               isEditing={editingPartKey === partKey}
                               showActions={showActions}
-                              editDisabled={isResponseInProgress}
+                              editDisabled={shouldDisableEdit}
                               onStartEdit={handleStartEdit}
                               onCancelEdit={handleCancelEdit}
                               onSave={handleSaveAssistantMessage}
@@ -588,7 +591,7 @@ export function ChatMessages({
                               partKey={partKey}
                               text={part.text}
                               isEditing={editingPartKey === partKey}
-                              editDisabled={isResponseInProgress}
+                              editDisabled={shouldDisableEdit}
                               attachments={extractFileAttachments(
                                 message.parts,
                               )}
@@ -656,7 +659,7 @@ export function ChatMessages({
                               partKey={partKey}
                               text=""
                               isEditing={editingPartKey === partKey}
-                              editDisabled={isResponseInProgress}
+                              editDisabled={shouldDisableEdit}
                               attachments={extractFileAttachments(
                                 message.parts,
                               )}
